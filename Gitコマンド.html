@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Git コマンドチートシート</title>
+
+<style>
+body{
+    font-family: "Yu Gothic UI",sans-serif;
+    background:#f4f6f9;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+.subtitle{
+    text-align:center;
+    margin-bottom:30px;
+    color:#666;
+}
+
+.flow{
+    background:#fff3cd;
+    border-left:8px solid #ffc107;
+    padding:20px;
+    margin-bottom:30px;
+    border-radius:10px;
+}
+
+.flow h2{
+    margin-top:0;
+}
+
+.card{
+    background:white;
+    margin-bottom:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+
+.card h2{
+    margin-top:0;
+    color:#0066cc;
+}
+
+code{
+    display:block;
+    background:#272822;
+    color:#fff;
+    padding:12px;
+    border-radius:8px;
+    font-size:15px;
+    white-space:pre-wrap;
+    margin:15px 0;
+}
+
+button{
+    background:#0078d4;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+.copyMessage{
+    color:green;
+    font-weight:bold;
+    margin-left:15px;
+}
+
+.point{
+    background:#eef8ff;
+    border-left:5px solid #2196f3;
+    padding:10px;
+    margin-top:10px;
+}
+
+.warning{
+    background:#fff4e5;
+    border-left:5px solid orange;
+    padding:10px;
+    margin-top:10px;
+}
+
+strong{
+    color:#d32f2f;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>📘 Git コマンドチートシート</h1>
+
+<div class="subtitle">
+よく使うGitコマンドを<strong>コピー・確認</strong>できます。
+</div>
+
+<div class="flow">
+
+<h2>⭐⭐ 基本の流れ ⭐⭐</h2>
+
+<code>① git pull
+      ↓
+② 開発
+      ↓
+③ git status
+      ↓
+④ git add .
+      ↓
+⑤ git commit -m "コメント"
+      ↓
+⑥ git push</code>
+
+<div class="warning">
+<strong>POINT！</strong><br>
+開発を始める前は必ず <strong>git pull</strong> を実行しましょう。
+</div>
+
+</div>
+
+<!-- status -->
+<div class="card">
+
+<h2>① git status</h2>
+
+<p><strong>用途</strong><br>
+現在の変更状況を確認します。</p>
+
+<p><strong>いつ使う？</strong></p>
+
+<ul>
+<li>開発前</li>
+<li>Commit前</li>
+<li>Push前</li>
+</ul>
+
+<p><strong>確認できること</strong></p>
+
+<ul>
+<li>変更されたファイル</li>
+<li>Commitされているか</li>
+<li>Pushできる状態か</li>
+</ul>
+
+<code>git status</code>
+
+<button onclick="copy(this,'git status')">📋 コピー</button>
+
+</div>
+
+<!-- pull -->
+<div class="card">
+
+<h2>② git pull</h2>
+
+<p><strong>用途</strong><br>
+GitHubの最新状態を取得します。</p>
+
+<div class="warning">
+<strong>★★ 作業開始前は必ず実行！ ★★</strong>
+</div>
+
+<p>他の人の変更を取り込みます。</p>
+
+<code>git pull</code>
+
+<button onclick="copy(this,'git pull')">📋 コピー</button>
+
+</div>
+
+<!-- add -->
+<div class="card">
+
+<h2>③ git add .</h2>
+
+<p><strong>用途</strong><br>
+変更したファイルをCommit対象にします。</p>
+
+<p><strong>いつ使う？</strong></p>
+
+<code>
+ファイル修正
+      ↓
+git add .
+</code>
+
+<code>git add .</code>
+
+<button onclick="copy(this,'git add .')">📋 コピー</button>
+
+</div>
+
+<!-- commit -->
+<div class="card">
+
+<h2>④ git commit</h2>
+
+<p><strong>用途</strong><br>
+変更履歴を保存します。</p>
+
+<p><strong>コメント例</strong></p>
+
+<ul>
+<li>ログイン画面追加</li>
+<li>バグ修正</li>
+<li>README更新</li>
+</ul>
+
+<code>git commit -m "変更内容"</code>
+
+<button onclick='copy(this,`git commit -m "変更内容"` )'>📋 コピー</button>
+
+</div>
+
+<!-- push -->
+<div class="card">
+
+<h2>⑤ git push</h2>
+
+<p><strong>用途</strong><br>
+Commitした内容をGitHubへ反映します。</p>
+
+<code>
+git add .
+      ↓
+git commit
+      ↓
+git push
+</code>
+
+<code>git push</code>
+
+<button onclick="copy(this,'git push')">📋 コピー</button>
+
+</div>
+
+<!-- branch -->
+<div class="card">
+
+<h2>⑥ git branch</h2>
+
+<p><strong>用途</strong><br>
+現在のブランチを確認します。</p>
+
+<code>git branch</code>
+
+<button onclick="copy(this,'git branch')">📋 コピー</button>
+
+</div>
+
+<!-- remote -->
+<div class="card">
+
+<h2>⑦ git remote -v</h2>
+
+<p><strong>用途</strong><br>
+GitHubの接続先を確認します。</p>
+
+<p><strong>こんな時に使う</strong></p>
+
+<ul>
+<li>Push先を確認したい</li>
+<li>別リポジトリへ送っていないか確認したい</li>
+</ul>
+
+<code>git remote -v</code>
+
+<button onclick="copy(this,'git remote -v')">📋 コピー</button>
+
+</div>
+
+<!-- clone -->
+<div class="card">
+
+<h2>⑧ git clone</h2>
+
+<p><strong>用途</strong><br>
+GitHubから初めてプロジェクトを取得します。</p>
+
+<p><strong>使うタイミング</strong></p>
+
+<ul>
+<li>新しいPC</li>
+<li>初回のみ</li>
+</ul>
+
+<code>git clone リポジトリURL</code>
+
+<button onclick="copy(this,'git clone リポジトリURL')">📋 コピー</button>
+
+</div>
+
+<!-- Full -->
+<div class="card">
+
+<h2>⭐ よく使う一連の流れ</h2>
+
+<code>git status
+git add .
+git commit -m "変更内容"
+git push</code>
+
+<button onclick='copy(this,`git status
+git add .
+git commit -m "変更内容"
+git push`)'>📋 一括コピー</button>
+
+</div>
+
+<script>
+
+function copy(button,text){
+
+navigator.clipboard.writeText(text);
+
+const old=button.nextElementSibling;
+
+if(old){
+old.remove();
+}
+
+const span=document.createElement("span");
+
+span.className="copyMessage";
+
+span.innerHTML="✔ コピーしました";
+
+button.after(span);
+
+setTimeout(()=>{
+span.remove();
+},1500);
+
+}
+
+</script>
+
+</body>
+</html>
