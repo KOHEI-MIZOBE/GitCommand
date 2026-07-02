@@ -129,6 +129,33 @@
                     transform: translateY(-1px);
                }
 
+               .intro-grid {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 10px;
+               }
+
+               .intro-block {
+                    border: 1px solid var(--line);
+                    border-radius: 10px;
+                    background: #fbfdff;
+                    padding: 12px;
+               }
+
+               .intro-block h3 {
+                    margin: 0 0 6px;
+                    font-size: 1rem;
+               }
+
+               .use-flow {
+                    margin: 10px 0 0;
+                    border: 1px dashed #93c5fd;
+                    border-radius: 10px;
+                    background: #f8fbff;
+                    padding: 10px 12px;
+                    color: #1e3a8a;
+               }
+
                .commands {
                     display: grid;
                     grid-template-columns: 1fr;
@@ -308,6 +335,7 @@
                <nav class="toc" aria-label="目次">
                     <h2>目次（クリックで移動）</h2>
                     <ul class="toc-list">
+                         <li><a href="#git-intro-section">Gitとは</a></li>
                          <li><a href="#commands-section">よく使うコマンド</a></li>
                          <li><a href="#basic-flow-section">基本操作の流れ</a></li>
                          <li><a href="#setup-flow-section">新規作成時の流れ（git init から）</a></li>
@@ -316,6 +344,38 @@
                          <li><a href="#error-section">よくあるエラーと対処</a></li>
                     </ul>
                </nav>
+
+               <section class="section" id="git-intro-section">
+                    <h2>Gitとは</h2>
+                    <p>
+                         Gitは、ファイルの変更履歴を記録するための仕組みです。
+                         「いつ・誰が・どこを変えたか」を残せるので、作業ミスがあっても前の状態に戻しやすくなります。
+                    </p>
+                    <div class="intro-grid">
+                         <div class="intro-block">
+                              <h3>Gitの役割</h3>
+                              <p>
+                                   変更履歴の管理と、チーム開発での作業整理が主な役割です。
+                                   複数人が同じプロジェクトを触っても、変更の流れを追いながら安全に統合できます。
+                              </p>
+                         </div>
+                         <div class="intro-block">
+                              <h3>Gitを使う利点</h3>
+                              <p>
+                                   間違って編集しても過去の状態に戻せる、作業内容をコミット単位で確認できる、
+                                   GitHubと連携してバックアップやレビューができる、という3点が大きな利点です。
+                              </p>
+                         </div>
+                         <div class="intro-block">
+                              <h3>どう使うか（イメージ）</h3>
+                              <p>
+                                   日々の作業は「編集する → 変更を確認する → 履歴として保存する → GitHubへ送る」の繰り返しです。
+                                   これを続けることで、作業の道筋が見える状態で開発できます。
+                              </p>
+                              <p class="use-flow">編集 → git status → git add . → git commit → git push</p>
+                         </div>
+                    </div>
+               </section>
 
                <section class="section" id="commands-section">
                     <h2>よく使うコマンド</h2>
