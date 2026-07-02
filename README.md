@@ -131,3 +131,90 @@ Git初心者が
 ## 📄 ライセンス
 
 個人利用・社内利用・学習用途で自由にご利用いただけます。
+## 🛰️ Remote（リモート）とは？
+
+Gitでは、**GitHub上のリポジトリ（保存先）** を **Remote（リモート）** と呼びます。
+
+```
+PC（ローカル）
+       │
+git push / git pull
+       │
+       ▼
+GitHub（Remote）
+```
+
+現在接続しているリポジトリは次のコマンドで確認できます。
+
+```bash
+git remote -v
+```
+
+表示例
+
+```text
+origin  https://github.com/ユーザー名/リポジトリ.git (fetch)
+origin  https://github.com/ユーザー名/リポジトリ.git (push)
+```
+
+### 表示の意味
+
+* **origin**：接続先の名前（デフォルト）
+* **fetch**：GitHubから取得する接続先
+* **push**：GitHubへ送信する接続先
+
+---
+
+## 🚀 初回Pushで表示されるエラー
+
+初めてPushすると、次のようなメッセージが表示されることがあります。
+
+```text
+fatal: The current branch master has no upstream branch.
+```
+
+### 原因
+
+まだ **「ローカルの master ブランチ」と「GitHubの master ブランチ」の対応付け** がされていないためです。
+
+### 解決方法
+
+初回のみ、以下を実行します。
+
+```bash
+git push -u origin master
+```
+
+または
+
+```bash
+git push --set-upstream origin master
+```
+
+### `-u` の意味
+
+`-u` は **Upstream（接続先）を登録する** オプションです。
+
+一度設定すると、
+
+```bash
+git push
+```
+
+だけでGitHubへ反映できるようになります。
+
+---
+
+## 💡 Pushの流れ
+
+```
+git add .
+      ↓
+git commit -m "変更内容"
+      ↓
+git push
+      ↓
+GitHubへ反映
+```
+
+> **初回だけ `git push -u origin master` を実行し、2回目以降は `git push` だけでOKです。**

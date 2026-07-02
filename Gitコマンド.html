@@ -1,351 +1,542 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>Git コマンドチートシート</title>
-
-<style>
-body{
-    font-family: "Yu Gothic UI",sans-serif;
-    background:#f4f6f9;
-    margin:40px;
-}
-
-h1{
-    text-align:center;
-    color:#2c3e50;
-}
-
-.subtitle{
-    text-align:center;
-    margin-bottom:30px;
-    color:#666;
-}
-
-.flow{
-    background:#fff3cd;
-    border-left:8px solid #ffc107;
-    padding:20px;
-    margin-bottom:30px;
-    border-radius:10px;
-}
-
-.flow h2{
-    margin-top:0;
-}
-
-.card{
-    background:white;
-    margin-bottom:20px;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 3px 8px rgba(0,0,0,.15);
-}
-
-.card h2{
-    margin-top:0;
-    color:#0066cc;
-}
-
-code{
-    display:block;
-    background:#272822;
-    color:#fff;
-    padding:12px;
-    border-radius:8px;
-    font-size:15px;
-    white-space:pre-wrap;
-    margin:15px 0;
-}
-
-button{
-    background:#0078d4;
-    color:white;
-    border:none;
-    padding:10px 18px;
-    border-radius:6px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-button:hover{
-    background:#005fa3;
-}
-
-.copyMessage{
-    color:green;
-    font-weight:bold;
-    margin-left:15px;
-}
-
-.point{
-    background:#eef8ff;
-    border-left:5px solid #2196f3;
-    padding:10px;
-    margin-top:10px;
-}
-
-.warning{
-    background:#fff4e5;
-    border-left:5px solid orange;
-    padding:10px;
-    margin-top:10px;
-}
-
-strong{
-    color:#d32f2f;
-}
-</style>
-
-</head>
-
-<body>
-
-<h1>📘 Git コマンドチートシート</h1>
-
-<div class="subtitle">
-よく使うGitコマンドを<strong>コピー・確認</strong>できます。
-</div>
-
-<div class="flow">
-
-<h2>⭐⭐ 基本の流れ ⭐⭐</h2>
-
-<code>① git pull
-      ↓
-② 開発
-      ↓
-③ git status
-      ↓
-④ git add .
-      ↓
-⑤ git commit -m "コメント"
-      ↓
-⑥ git push</code>
-
-<div class="warning">
-<strong>POINT！</strong><br>
-開発を始める前は必ず <strong>git pull</strong> を実行しましょう。
-</div>
-
-</div>
-
-<!-- status -->
-<div class="card">
-
-<h2>① git status</h2>
-
-<p><strong>用途</strong><br>
-現在の変更状況を確認します。</p>
-
-<p><strong>いつ使う？</strong></p>
-
-<ul>
-<li>開発前</li>
-<li>Commit前</li>
-<li>Push前</li>
-</ul>
-
-<p><strong>確認できること</strong></p>
-
-<ul>
-<li>変更されたファイル</li>
-<li>Commitされているか</li>
-<li>Pushできる状態か</li>
-</ul>
-
-<code>git status</code>
-
-<button onclick="copy(this,'git status')">📋 コピー</button>
-
-</div>
-
-<!-- pull -->
-<div class="card">
-
-<h2>② git pull</h2>
-
-<p><strong>用途</strong><br>
-GitHubの最新状態を取得します。</p>
-
-<div class="warning">
-<strong>★★ 作業開始前は必ず実行！ ★★</strong>
-</div>
-
-<p>他の人の変更を取り込みます。</p>
-
-<code>git pull</code>
-
-<button onclick="copy(this,'git pull')">📋 コピー</button>
-
-</div>
-
-<!-- add -->
-<div class="card">
-
-<h2>③ git add .</h2>
-
-<p><strong>用途</strong><br>
-変更したファイルをCommit対象にします。</p>
-
-<p><strong>いつ使う？</strong></p>
-
-<code>
-ファイル修正
-      ↓
-git add .
-</code>
-
-<code>git add .</code>
-
-<button onclick="copy(this,'git add .')">📋 コピー</button>
-
-</div>
-
-<!-- commit -->
-<div class="card">
-
-<h2>④ git commit</h2>
-
-<p><strong>用途</strong><br>
-変更履歴を保存します。</p>
-
-<p><strong>コメント例</strong></p>
-
-<ul>
-<li>ログイン画面追加</li>
-<li>バグ修正</li>
-<li>README更新</li>
-</ul>
-
-<code>git commit -m "変更内容"</code>
-
-<button onclick='copy(this,`git commit -m "変更内容"` )'>📋 コピー</button>
-
-</div>
-
-<!-- push -->
-<div class="card">
-
-<h2>⑤ git push</h2>
-
-<p><strong>用途</strong><br>
-Commitした内容をGitHubへ反映します。</p>
-
-<code>
-git add .
-      ↓
-git commit
-      ↓
-git push
-</code>
-
-<code>git push</code>
-
-<button onclick="copy(this,'git push')">📋 コピー</button>
-
-</div>
-
-<!-- branch -->
-<div class="card">
-
-<h2>⑥ git branch</h2>
-
-<p><strong>用途</strong><br>
-現在のブランチを確認します。</p>
-
-<code>git branch</code>
-
-<button onclick="copy(this,'git branch')">📋 コピー</button>
-
-</div>
-
-<!-- remote -->
-<div class="card">
-
-<h2>⑦ git remote -v</h2>
-
-<p><strong>用途</strong><br>
-GitHubの接続先を確認します。</p>
-
-<p><strong>こんな時に使う</strong></p>
-
-<ul>
-<li>Push先を確認したい</li>
-<li>別リポジトリへ送っていないか確認したい</li>
-</ul>
-
-<code>git remote -v</code>
-
-<button onclick="copy(this,'git remote -v')">📋 コピー</button>
-
-</div>
-
-<!-- clone -->
-<div class="card">
-
-<h2>⑧ git clone</h2>
-
-<p><strong>用途</strong><br>
-GitHubから初めてプロジェクトを取得します。</p>
-
-<p><strong>使うタイミング</strong></p>
-
-<ul>
-<li>新しいPC</li>
-<li>初回のみ</li>
-</ul>
-
-<code>git clone リポジトリURL</code>
-
-<button onclick="copy(this,'git clone リポジトリURL')">📋 コピー</button>
-
-</div>
-
-<!-- Full -->
-<div class="card">
-
-<h2>⭐ よく使う一連の流れ</h2>
-
-<code>git status
-git add .
-git commit -m "変更内容"
-git push</code>
-
-<button onclick='copy(this,`git status
-git add .
-git commit -m "変更内容"
-git push`)'>📋 一括コピー</button>
-
-</div>
-
-<script>
-
-function copy(button,text){
-
-navigator.clipboard.writeText(text);
-
-const old=button.nextElementSibling;
-
-if(old){
-old.remove();
-}
-
-const span=document.createElement("span");
-
-span.className="copyMessage";
-
-span.innerHTML="✔ コピーしました";
-
-button.after(span);
-
-setTimeout(()=>{
-span.remove();
-},1500);
-
-}
-
-</script>
-
-</body>
+     <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>Gitコマンド クイックコピー</title>
+          <style>
+               :root {
+                    --bg: #f5f7f8;
+                    --bg-accent: #e9efed;
+                    --surface: #ffffff;
+                    --text: #1f2933;
+                    --muted: #5b6773;
+                    --primary: #0f766e;
+                    --primary-strong: #115e59;
+                    --warning-bg: #fff4e5;
+                    --warning-border: #f59e0b;
+                    --danger-bg: #fff1f2;
+                    --danger-border: #fb7185;
+                    --line: #d9e2ec;
+                    --shadow: 0 14px 38px rgba(17, 24, 39, 0.09);
+                    --radius: 14px;
+               }
+
+               * {
+                    box-sizing: border-box;
+               }
+
+               body {
+                    margin: 0;
+                    font-family: "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif;
+                    color: var(--text);
+                    line-height: 1.68;
+                    background: radial-gradient(circle at 15% 10%, var(--bg-accent), transparent 42%),
+                         linear-gradient(120deg, #f7faf9 0%, var(--bg) 100%);
+               }
+
+               html {
+                    scroll-behavior: smooth;
+               }
+
+               .container {
+                    width: min(1080px, 94vw);
+                    margin: 36px auto 56px;
+               }
+
+               .hero {
+                    background: linear-gradient(135deg, #0f766e 0%, #1f2937 95%);
+                    color: #f8fafc;
+                    border-radius: calc(var(--radius) + 4px);
+                    padding: 30px;
+                    box-shadow: var(--shadow);
+                    position: relative;
+                    overflow: hidden;
+               }
+
+               .hero::after {
+                    content: "";
+                    position: absolute;
+                    width: 220px;
+                    height: 220px;
+                    right: -70px;
+                    top: -70px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.12);
+               }
+
+               h1 {
+                    margin: 0 0 10px;
+                    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+               }
+
+               .hero p {
+                    margin: 0;
+                    line-height: 1.7;
+                    color: rgba(248, 250, 252, 0.92);
+               }
+
+               .section {
+                    margin-top: 24px;
+                    background: var(--surface);
+                    border: 1px solid var(--line);
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+                    padding: 22px;
+                    scroll-margin-top: 16px;
+               }
+
+               .section h2 {
+                    margin: 0 0 12px;
+               }
+
+               .toc {
+                    margin-top: 20px;
+                    background: #ffffff;
+                    border: 1px solid var(--line);
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+                    padding: 16px;
+               }
+
+               .toc h2 {
+                    margin: 0 0 10px;
+                    font-size: 1.05rem;
+               }
+
+               .toc-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 8px;
+               }
+
+               .toc-list a {
+                    display: block;
+                    text-decoration: none;
+                    color: #0f172a;
+                    background: #f8fafc;
+                    border: 1px solid #dbe5ee;
+                    border-radius: 10px;
+                    padding: 8px 10px;
+                    transition: background-color 0.16s ease, transform 0.16s ease;
+               }
+
+               .toc-list a:hover {
+                    background: #ecfeff;
+                    transform: translateY(-1px);
+               }
+
+               .commands {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 12px;
+               }
+
+               .command-card {
+                    border: 1px solid var(--line);
+                    border-radius: 12px;
+                    padding: 14px;
+                    background: linear-gradient(160deg, #ffffff 0%, #f7faf9 100%);
+               }
+
+               .command-name {
+                    display: block;
+                    font-family: "Consolas", "Courier New", monospace;
+                    background: #f1f5f9;
+                    border: 1px solid #dbe5ee;
+                    border-radius: 10px;
+                    padding: 10px 12px;
+                    font-size: 0.95rem;
+                    overflow-x: auto;
+                    white-space: nowrap;
+               }
+
+               .command-card p {
+                    margin: 10px 0;
+                    color: var(--muted);
+                    line-height: 1.6;
+               }
+
+               .copy-btn {
+                    border: none;
+                    border-radius: 10px;
+                    background: var(--primary);
+                    color: #ffffff;
+                    font-weight: 700;
+                    padding: 9px 12px;
+                    cursor: pointer;
+                    transition: transform 0.18s ease, background-color 0.18s ease;
+               }
+
+               .copy-btn:hover {
+                    background: var(--primary-strong);
+                    transform: translateY(-1px);
+               }
+
+               .flow {
+                    display: grid;
+                    gap: 8px;
+                    margin-top: 10px;
+               }
+
+               .flow-step {
+                    border-left: 5px solid #2a9d8f;
+                    background: #f6fdfb;
+                    border-radius: 10px;
+                    padding: 10px 12px;
+               }
+
+               .flow-step.setup {
+                    border-left-color: #2563eb;
+                    background: #f8fbff;
+               }
+
+               .diagram-wrap {
+                    border: 1px solid var(--line);
+                    border-radius: 12px;
+                    padding: 14px;
+                    background: linear-gradient(180deg, #f8fbfa 0%, #ffffff 100%);
+                    overflow: hidden;
+               }
+
+               .diagram {
+                    display: block;
+                    width: min(100%, 430px);
+                    margin: 0 auto;
+                    height: auto;
+               }
+
+               .diagram-note {
+                    margin-top: 10px;
+                    color: var(--muted);
+               }
+
+               .remote-summary {
+                    display: inline-block;
+                    max-width: 34em;
+               }
+
+               .tip,
+               .warning,
+               .error-note {
+                    border-radius: 12px;
+                    padding: 12px 14px;
+                    margin-top: 12px;
+                    line-height: 1.65;
+               }
+
+               .tip {
+                    background: #ecfeff;
+                    border: 1px solid #67e8f9;
+               }
+
+               .warning {
+                    background: var(--warning-bg);
+                    border: 1px solid var(--warning-border);
+               }
+
+               .error-note {
+                    background: var(--danger-bg);
+                    border: 1px solid var(--danger-border);
+               }
+
+               details {
+                    border: 1px solid var(--line);
+                    border-radius: 10px;
+                    padding: 10px 12px;
+                    margin-top: 10px;
+                    background: #fbfcfd;
+               }
+
+               summary {
+                    cursor: pointer;
+                    font-weight: 700;
+               }
+
+               .inline-code {
+                    font-family: "Consolas", "Courier New", monospace;
+                    background: #f1f5f9;
+                    border-radius: 8px;
+                    padding: 3px 7px;
+               }
+
+               #toast {
+                    position: fixed;
+                    right: 18px;
+                    bottom: 18px;
+                    background: #0f172a;
+                    color: #f8fafc;
+                    border-radius: 999px;
+                    padding: 10px 14px;
+                    opacity: 0;
+                    transform: translateY(12px);
+                    transition: opacity 0.22s ease, transform 0.22s ease;
+                    pointer-events: none;
+               }
+
+               #toast.show {
+                    opacity: 1;
+                    transform: translateY(0);
+               }
+
+               @media (max-width: 640px) {
+                    .container {
+                         width: 95vw;
+                         margin: 20px auto 30px;
+                    }
+
+                    .hero,
+                    .section {
+                         padding: 16px;
+                    }
+               }
+          </style>
+     </head>
+     <body>
+          <main class="container">
+               <section class="hero">
+                    <h1>Gitコマンド クイックコピー</h1>
+                    <p>
+                         よく使うGitコマンドを、用途つきで確認してそのままコピーできます。
+                         「何のために使うか」を先に理解できるので、初心者でも迷いません。
+                    </p>
+               </section>
+
+               <nav class="toc" aria-label="目次">
+                    <h2>目次（クリックで移動）</h2>
+                    <ul class="toc-list">
+                         <li><a href="#commands-section">よく使うコマンド</a></li>
+                         <li><a href="#basic-flow-section">基本操作の流れ</a></li>
+                         <li><a href="#setup-flow-section">新規作成時の流れ（git init から）</a></li>
+                         <li><a href="#diagram-section">フロー図（開発開始からPushまで）</a></li>
+                         <li><a href="#remote-section">Remote（リモート）を分かりやすく</a></li>
+                         <li><a href="#error-section">よくあるエラーと対処</a></li>
+                    </ul>
+               </nav>
+
+               <section class="section" id="commands-section">
+                    <h2>よく使うコマンド</h2>
+                    <div class="commands" id="commands"></div>
+               </section>
+
+               <section class="section" id="basic-flow-section">
+                    <h2>基本操作の流れ</h2>
+                    <div class="flow">
+                         <div class="flow-step">1. <span class="inline-code">git pull</span> で最新状態を取得</div>
+                         <div class="flow-step">2. ファイルを修正</div>
+                         <div class="flow-step">3. <span class="inline-code">git status</span> で変更を確認</div>
+                         <div class="flow-step">4. <span class="inline-code">git add .</span> でコミット対象に追加</div>
+                         <div class="flow-step">5. <span class="inline-code">git commit -m "変更内容"</span> で履歴を保存</div>
+                         <div class="flow-step">6. <span class="inline-code">git push</span> でGitHubへ反映</div>
+                    </div>
+                    <div class="tip">
+                         作業開始前に <span class="inline-code">git pull</span> を実行すると、他メンバーの変更と衝突しにくくなります。
+                    </div>
+               </section>
+
+               <section class="section" id="setup-flow-section">
+                    <h2>新規作成時の流れ（git init から）</h2>
+                    <div class="flow">
+                         <div class="flow-step setup">1. <span class="inline-code">git init</span> でフォルダをGit管理にする</div>
+                         <div class="flow-step setup">2. <span class="inline-code">git branch -M main</span> でブランチ名をmainに統一（任意）</div>
+                         <div class="flow-step setup">3. <span class="inline-code">git remote add origin リポジトリURL</span> でGitHub接続先を登録</div>
+                         <div class="flow-step setup">4. <span class="inline-code">git add .</span> で初回コミット対象を追加</div>
+                         <div class="flow-step setup">5. <span class="inline-code">git commit -m "first commit"</span> で最初の履歴を保存</div>
+                         <div class="flow-step setup">6. <span class="inline-code">git push -u origin main</span> で初回Pushと上流設定を同時に実行</div>
+                    </div>
+                    <div class="tip">
+                         既存プロジェクトを取得して始める場合は、<span class="inline-code">git clone リポジトリURL</span> を使えば
+                         <span class="inline-code">git init</span> と <span class="inline-code">git remote add</span> は不要です。
+                    </div>
+                    <div class="warning">
+                         ブランチ名が <span class="inline-code">master</span> の運用なら、
+                         <span class="inline-code">git push -u origin master</span> を使ってください。
+                    </div>
+               </section>
+
+               <section class="section" id="diagram-section">
+                    <h2>フロー図（開発開始からPushまで）</h2>
+                    <div class="diagram-wrap">
+                         <svg class="diagram" viewBox="0 0 420 820" role="img" aria-label="Gitの基本操作フロー図（縦レイアウト）">
+                              <defs>
+                                   <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                                        <polygon points="0,0 10,4 0,8" fill="#334155" />
+                                   </marker>
+                              </defs>
+
+                              <rect x="70" y="24" width="280" height="76" rx="12" fill="#d1fae5" stroke="#0f766e" stroke-width="2" />
+                              <text x="210" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#134e4a">1. 最新取得</text>
+                              <text x="210" y="76" text-anchor="middle" font-size="14" fill="#134e4a">git pull</text>
+
+                              <path d="M 210 100 L 210 124" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+                              <rect x="70" y="132" width="280" height="76" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                              <text x="210" y="161" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">2. 開発・修正</text>
+                              <text x="210" y="184" text-anchor="middle" font-size="14" fill="#1e3a8a">コード変更</text>
+
+                              <path d="M 210 208 L 210 232" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+                              <rect x="70" y="240" width="280" height="76" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                              <text x="210" y="269" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">3. 状態確認</text>
+                              <text x="210" y="292" text-anchor="middle" font-size="14" fill="#78350f">git status</text>
+
+                              <path d="M 210 316 L 210 340" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+                              <rect x="70" y="348" width="280" height="76" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+                              <text x="210" y="377" text-anchor="middle" font-size="15" font-weight="700" fill="#4c1d95">4. 追加</text>
+                              <text x="210" y="400" text-anchor="middle" font-size="14" fill="#4c1d95">git add .</text>
+
+                              <path d="M 210 424 L 210 448" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+                              <rect x="70" y="456" width="280" height="76" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+                              <text x="210" y="485" text-anchor="middle" font-size="15" font-weight="700" fill="#9f1239">5. 履歴保存</text>
+                              <text x="210" y="508" text-anchor="middle" font-size="14" fill="#9f1239">git commit -m</text>
+
+                              <path d="M 210 532 L 210 556" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+                              <rect x="70" y="564" width="280" height="84" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+                              <text x="210" y="596" text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">6. GitHubへ反映</text>
+                              <text x="210" y="620" text-anchor="middle" font-size="14" fill="#14532d">git push</text>
+
+                              <rect x="38" y="696" width="344" height="86" rx="12" fill="#fff4e5" stroke="#f59e0b" stroke-width="2" />
+                              <text x="210" y="726" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">初回Pushのみ</text>
+                              <text x="210" y="750" text-anchor="middle" font-size="13" fill="#92400e">git push -u origin master</text>
+                              <text x="210" y="770" text-anchor="middle" font-size="12" fill="#92400e">上流ブランチ設定</text>
+                              <path d="M 210 648 L 210 690" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+                         </svg>
+                    </div>
+                    <p class="diagram-note">
+                         上段が作業の主な流れ、下段が最終反映です。矢印の方向に進めれば、初心者でも手順を追いやすくなります。
+                    </p>
+               </section>
+
+               <section class="section" id="remote-section">
+                    <h2>Remote（リモート）を分かりやすく</h2>
+                    <p>
+                         <span class="remote-summary">Remoteは「GitHub上の保存先」です。</span><br />
+                         <span class="inline-code">git push</span> はPCからGitHubへ送る操作、
+                         <span class="inline-code">git pull</span> はGitHubからPCへ取る操作です。
+                    </p>
+                    <div class="tip">
+                         接続先確認は <span class="inline-code">git remote -v</span>。
+                         表示されたURLが想定通りか、Push前に見る習慣をつけると安全です。
+                    </div>
+               </section>
+
+               <section class="section" id="error-section">
+                    <h2>よくあるエラーと対処</h2>
+
+                    <details>
+                         <summary>fatal: The current branch master has no upstream branch.</summary>
+                         <p>初回Pushで、送信先ブランチの紐づけが未設定です。</p>
+                         <p>対処: <span class="inline-code">git push -u origin master</span></p>
+                    </details>
+
+                    <details>
+                         <summary>fatal: No configured push destination.</summary>
+                         <p>Remote（GitHubの接続先）が登録されていません。</p>
+                         <p>対処: <span class="inline-code">git remote add origin リポジトリURL</span></p>
+                    </details>
+
+                    <details>
+                         <summary>error: remote origin already exists.</summary>
+                         <p>既にRemoteが登録されています。重複追加は不要です。</p>
+                         <p>確認: <span class="inline-code">git remote -v</span></p>
+                         <p>変更: <span class="inline-code">git remote set-url origin リポジトリURL</span></p>
+                    </details>
+
+                    <div class="warning">
+                         秘密情報（APIキー、.envなど）はコミットしないでください。
+                         Push前に <span class="inline-code">git status</span> で必ず確認しましょう。
+                    </div>
+               </section>
+          </main>
+
+          <div id="toast" role="status" aria-live="polite"></div>
+
+          <script>
+               const commandData = [
+                    {
+                         cmd: "git status",
+                         desc: "今どのファイルが変更されたか、コミット前に確認するコマンド。"
+                    },
+                    {
+                         cmd: "git pull",
+                         desc: "GitHubの最新変更を取り込む。作業開始時に最優先で使う。"
+                    },
+                    {
+                         cmd: "git add .",
+                         desc: "変更ファイルをコミット対象として登録する。"
+                    },
+                    {
+                         cmd: 'git commit -m "コメント"',
+                         desc: "変更内容を履歴として保存する。メッセージは具体的に書く。"
+                    },
+                    {
+                         cmd: "git push",
+                         desc: "ローカルのコミットをGitHubへ反映する。"
+                    },
+                    {
+                         cmd: "git branch",
+                         desc: "現在のブランチやブランチ一覧を確認する。"
+                    },
+                    {
+                         cmd: "git remote -v",
+                         desc: "Push先/Fetch先のURLを確認する。誤送信防止に有効。"
+                    },
+                    {
+                         cmd: "git clone <URL>",
+                         desc: "GitHub上のリポジトリを手元PCへコピーする。"
+                    },
+                    {
+                         cmd: "git push -u origin master",
+                         desc: "初回Push時に、ローカルとGitHubのブランチを紐づける。"
+                    }
+               ];
+
+               const commandsRoot = document.getElementById("commands");
+               const toast = document.getElementById("toast");
+
+               function showToast(message) {
+                    toast.textContent = message;
+                    toast.classList.add("show");
+                    window.clearTimeout(showToast.timer);
+                    showToast.timer = window.setTimeout(() => {
+                         toast.classList.remove("show");
+                    }, 1600);
+               }
+
+               async function copyCommand(command) {
+                    try {
+                         await navigator.clipboard.writeText(command);
+                         showToast("コピーしました: " + command);
+                    } catch {
+                         showToast("コピーに失敗しました。手動で選択してください。");
+                    }
+               }
+
+               commandData.forEach((item) => {
+                    const card = document.createElement("article");
+                    card.className = "command-card";
+
+                    const code = document.createElement("code");
+                    code.className = "command-name";
+                    code.textContent = item.cmd;
+
+                    const desc = document.createElement("p");
+                    desc.textContent = item.desc;
+
+                    const button = document.createElement("button");
+                    button.className = "copy-btn";
+                    button.textContent = "コピー";
+                    button.addEventListener("click", () => copyCommand(item.cmd));
+
+                    card.append(code, desc, button);
+                    commandsRoot.appendChild(card);
+               });
+          </script>
+     </body>
 </html>
